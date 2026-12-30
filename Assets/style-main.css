@@ -388,11 +388,11 @@ body {
     border-radius: 5px;
 }
 
-/* --- Fixed Social Buttons (Facebook & WhatsApp) --- */
+/* --- Fixed Social Buttons (Facebook, WhatsApp, Email, Create Account) --- */
 .social-fixed {
     position: fixed;
     right: 20px;
-    bottom: 70px;
+    bottom: 50px;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -400,7 +400,7 @@ body {
 }
 .social-fixed a {
     border: 2px solid #0c2340;
-    border-radius: 50%;
+    border-radius: 20%;
     color: #fff;
     padding: 10px;
     display: flex;
@@ -417,11 +417,16 @@ body {
     background-color: #D44638;
     border-color: #D44638;
 }
+.social-btn.create-account {
+    background-color: #ff6f00;
+    border-color: #ff6f00;
+}
 .social-fixed a:hover {
     background-color: #0c2340;
     color: #fff;
     transform: translateY(-9px);
 }
+
 /* --- Responsive Media Queries --- */
 @media (max-width: 768px) {
     .nav-links {
