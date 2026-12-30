@@ -17,7 +17,7 @@
 }
 
 .dashboard-section, .system-management-section, .user-management-section, .reports-section {
-    padding: 5rem 0;
+    padding: 2rem 0;
     background-color: var(--white);
 }  
 .dashboard-section h2, .system-management-section h2, .user-management-section h2, .reports-section h2 {
