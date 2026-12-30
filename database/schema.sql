@@ -35,9 +35,11 @@ CREATE TABLE IF NOT EXISTS `tour_packages` (
 CREATE TABLE IF NOT EXISTS `bookings` (
   `booking_id` bigint NOT NULL AUTO_INCREMENT,
   `user_id` bigint NOT NULL,
+  `reference_number` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL UNIQUE,
   `package_id` bigint NOT NULL,
+  `duration` int NOT NULL,
   `booking_status` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `booked_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`booking_id`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE,
   FOREIGN KEY (`package_id`) REFERENCES `tour_packages`(`package_id`) ON DELETE CASCADE
@@ -50,7 +52,7 @@ CREATE TABLE IF NOT EXISTS `reviews` (
   `package_id` bigint NOT NULL,
   `rating` int NOT NULL,
   `comment` text COLLATE utf8mb4_unicode_ci,
-  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `reviewed_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`review_id`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE,
   FOREIGN KEY (`package_id`) REFERENCES `tour_packages`(`package_id`) ON DELETE CASCADE
@@ -82,4 +84,25 @@ CREATE TABLE IF NOT EXISTS `accommodation_images` (
   `image_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   PRIMARY KEY (`image_id`),
   FOREIGN KEY (`accommodation_id`) REFERENCES `accommodations`(`accommodation_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- notifications: Stores notifications for users regarding bookings, reviews, and other relevant updates.
+CREATE TABLE IF NOT EXISTS `notifications` (  
+  `notification_id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` bigint NOT NULL,
+  `message` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_read` tinyint(1) NOT NULL DEFAULT 0,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`notification_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- audit_logs: Stores logs of user actions for auditing purposes.
+CREATE TABLE IF NOT EXISTS `audit_logs` (
+  `log_id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` bigint NOT NULL,
+  `action` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`log_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
