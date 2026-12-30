@@ -5,7 +5,7 @@ CREATE DATABASE IF NOT EXISTS `Tourism_website`
 USE Tourism_website;
 SET NAMES utf8mb4;
 
--- users: Stores user accounts, contact details, password hashes and account status.
+-- users: Stores user accounts, contact details, password hashes, account status, and user roles.
 CREATE TABLE IF NOT EXISTS `users` (
   `user_id` bigint NOT NULL AUTO_INCREMENT,
   `first_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
