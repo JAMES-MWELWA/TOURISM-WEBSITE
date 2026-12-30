@@ -55,3 +55,31 @@ CREATE TABLE IF NOT EXISTS `reviews` (
   FOREIGN KEY (`user_id`) REFERENCES `users`(`user_id`) ON DELETE CASCADE,
   FOREIGN KEY (`package_id`) REFERENCES `tour_packages`(`package_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- accommodations: stores information about accommodations related to tour packages.
+CREATE TABLE IF NOT EXISTS `accommodations` (
+  `accommodation_id` bigint NOT NULL AUTO_INCREMENT,
+  `package_id` bigint NOT NULL,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `price_per_night` decimal(10,2) NOT NULL,
+  PRIMARY KEY (`accommodation_id`),
+  FOREIGN KEY (`package_id`) REFERENCES `tour_packages`(`package_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- package_images, accommodation_images: Stores images related to tour packages and accommodations.
+CREATE TABLE IF NOT EXISTS `package_images` (
+  `image_id` bigint NOT NULL AUTO_INCREMENT,
+  `package_id` bigint NOT NULL,
+  `image_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`image_id`),
+  FOREIGN KEY (`package_id`) REFERENCES `tour_packages`(`package_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `accommodation_images` (
+  `image_id` bigint NOT NULL AUTO_INCREMENT,
+  `accommodation_id` bigint NOT NULL,
+  `image_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  PRIMARY KEY (`image_id`),
+  FOREIGN KEY (`accommodation_id`) REFERENCES `accommodations`(`accommodation_id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
