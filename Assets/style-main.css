@@ -471,3 +471,37 @@ body {
     transform: translateY(-10px);
     box-shadow: 0 8px 25px rgba(0,0,0,0.1);
 }
+/*--booking form popup--*/
+.booking-form {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(90%, 500px);
+    max-height: 90vh;
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    z-index: 1001;
+}
+
+.booking-form::backdrop {
+    background: rgba(12, 35, 64, 0.65);
+}
+
+.booking-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.booking-form input,
+.booking-form select {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}

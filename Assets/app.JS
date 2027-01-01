@@ -1,3 +1,4 @@
+//changing background hero images 
 const hero = document.querySelector(".hero");
 const heroImages = [
     "../images/landmarksh.jpg",
@@ -15,3 +16,32 @@ if (hero) {
         hero.style.backgroundImage = `url("${heroImages[currentImage]}")`;
     }, 3000);
 }
+// booking form popup
+const openButtons = document.querySelectorAll(".booking-open");
+const cancelButton = document.getElementById("booking-cancel");
+const overlay = document.getElementById("booking-overlay");
+
+if (overlay) {
+    openButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            if (typeof overlay.showModal === "function") {
+                overlay.showModal();
+            } else {
+                overlay.setAttribute("open", "");
+            }
+        });
+    });
+
+    if (cancelButton) {
+        cancelButton.addEventListener("click", () => {
+            overlay.close();
+        });
+    }
+
+    overlay.addEventListener("click", (event) => {
+        if (event.target === overlay) {
+            overlay.close();
+        }
+    });
+}
+
