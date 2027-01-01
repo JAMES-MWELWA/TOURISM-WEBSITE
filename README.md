@@ -4,14 +4,16 @@
 
 ```text
 TOURISM WEBSITE/
-├── Assets/
-│   ├── app.JS
-│   ├── style-admin.css
-│   ├── style-login-page.css
-│   └── style-main.css
+├── Assets/                                        
+│   ├── app.JS                               # controls the popup and animation change on the home page.
+│   ├── style-admin.css                      # controls the css for admin page.
+│   ├── style-login-page.css                 # controls the css for login, create account page.     
+│   └── style-main.                          # controls ths css for the index-main and the buttons
 ├── Auth/
 │   ├── login-page.html
 │   └── log-out.html
+|   └── create-account.html
+|   └── forgot-password.html
 ├── database/
 │   └── schema.sql
 ├── Display-main web/
