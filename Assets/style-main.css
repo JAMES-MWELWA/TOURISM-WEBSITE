@@ -456,10 +456,9 @@ body {
     background-color: var(--text-whitesmoke);
 }
 .accommodation-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3rem;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
 }
 .accommodation {
     background-color: var(--white);
@@ -467,14 +466,37 @@ body {
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     transition: var(--transition);
-    width: 300px;
-}
-.accommodation-info {
-    padding: 0.5rem;
 }
 .accommodation:hover {
-    transform: translateY(-10px);
+    transform: translateY(-5px);
     box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+.accommodation-img img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+}
+.accommodation-info {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+}
+.accommodation-info h3,
+.accommodation-info p {
+    grid-column: 1 / -1;
+}
+.accommodation-info h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+.accommodation-info p {
+    font-size: 0.95rem;
+    color: #666;
+    height: 70px;
+    margin-bottom: 1rem;
+    overflow: hidden;
 }
 /*--booking form popup--*/
 .booking-form {
