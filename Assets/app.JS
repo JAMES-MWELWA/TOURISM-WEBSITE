@@ -11,17 +11,21 @@ const heroImages = [
 if (hero) {
     let currentImage = 0;
 
+    // Cycles the hero background through the available images.
     window.setInterval(() => {
         currentImage = (currentImage + 1) % heroImages.length;
         hero.style.backgroundImage = `url("${heroImages[currentImage]}")`;
     }, 3000);
 }
+
+// Connects a dialog to its open buttons, cancel button, and backdrop.
 function setupDialog(dialogId, triggerSelector, cancelButtonId, onOpen) {
     const dialog = document.getElementById(dialogId);
     if (!dialog) {
         return null;
     }
 
+    // Closes the dialog with native behavior or removes its open attribute.
     function closeDialog() {
         if (typeof dialog.close === "function") {
             dialog.close();
@@ -31,6 +35,7 @@ function setupDialog(dialogId, triggerSelector, cancelButtonId, onOpen) {
     }
 
     document.querySelectorAll(triggerSelector).forEach((button) => {
+        // Runs optional setup, then opens the dialog.
         button.addEventListener("click", () => {
             if (onOpen) {
                 onOpen(button);
@@ -49,6 +54,7 @@ function setupDialog(dialogId, triggerSelector, cancelButtonId, onOpen) {
         cancelButton.addEventListener("click", closeDialog);
     }
 
+    // Closes the dialog when the user clicks its backdrop.
     dialog.addEventListener("click", (event) => {
         if (event.target === dialog) {
             closeDialog();
@@ -67,6 +73,7 @@ const reviewStatus = document.getElementById("review-status");
 const reviewSubmit = document.getElementById("review-submit");
 const reviewApiUrl = "../api/reviews.php";
 
+// Displays a card's average rating, stars, and review count.
 function renderReviewSummary(summaryElement, review) {
     const average = Number(review.average_rating);
     const count = Number(review.review_count);
@@ -80,12 +87,14 @@ function renderReviewSummary(summaryElement, review) {
         : "No reviews yet";
 }
 
+// Finds the review summary belonging to a card.
 function findReviewSummary(itemType, itemKey) {
     return Array.from(reviewSummaries).find(
         (element) => element.dataset.reviewType === itemType && element.dataset.reviewKey === itemKey
     );
 }
 
+// Fetches review summaries and updates all reviewable cards.
 async function loadReviewSummaries() {
     try {
         const response = await fetch(reviewApiUrl, {
@@ -115,6 +124,7 @@ async function loadReviewSummaries() {
     }
 }
 
+// Resets the rating form and associates it with the selected card.
 const reviewDialog = setupDialog("review-dialog", ".review-open", "review-cancel", (button) => {
     if (!reviewForm || !reviewStatus || !reviewSubmit) {
         return;
@@ -128,6 +138,7 @@ const reviewDialog = setupDialog("review-dialog", ".review-open", "review-cancel
 });
 
 if (reviewForm && reviewDialog && reviewStatus && reviewSubmit) {
+    // Saves the submitted rating and updates the corresponding card.
     reviewForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         reviewSubmit.disabled = true;
