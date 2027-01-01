@@ -45,3 +45,31 @@ if (overlay) {
     });
 }
 
+// contact form popup
+const contactOpenButtons = document.querySelectorAll(".contact-open");
+const contactCancelButton = document.getElementById("contact-cancel");
+const contactOverlay = document.getElementById("contact-overlay");
+
+if (contactOverlay) {
+    contactOpenButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            if (typeof contactOverlay.showModal === "function") {
+                contactOverlay.showModal();
+            } else {
+                contactOverlay.setAttribute("open", "");
+            }
+        });
+    });
+
+    if (contactCancelButton) {
+        contactCancelButton.addEventListener("click", () => {
+            contactOverlay.close();
+        });
+    }
+
+    contactOverlay.addEventListener("click", (event) => {
+        if (event.target === contactOverlay) {
+            contactOverlay.close();
+        }
+    });
+}

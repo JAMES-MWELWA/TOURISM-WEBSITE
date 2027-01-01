@@ -16,11 +16,11 @@
             <a href="#" class="logo">Tiyende<span>Tours</span></a>
             <nav class="nav-links">
                 <a href="#home">Home</a>
-                <a href="#packages">Packages</a>
-                <a href="#about">About</a>
+                <a href="#packages">Packages</a>                
                 <a href="#accommodation">Accommodation</a>
-                <a href="../modules/communication.html">Contact</a>
-                <a href="../Auth/login-page.html">Login</a>
+                <a href="#about">About</a>
+                <a href="#contact" class="contact-open">Contact</a>
+                <a href="../Auth/login-page.html"><span>Login</span></a>
             </nav>
         </div>
     </header>
@@ -90,26 +90,6 @@
         </div>
     </section>
 
-    <!-- About Us Section -->
-    <section id="about" class="about-section">
-        <div class="container about-container">
-            <div class="about-content">
-                <h2>Why Travel With Us?</h2>
-                <p>At Tiyende Travel & Tours, we believe that traveling is about creating unforgettable stories. "Tiyende" means *Let's Go*—and that is exactly our invitation to you.</p>
-                <p>Based in Zambia, we specialize in crafting tailored safari experiences, local excursions, and seamless travel logistics for both corporate groups and solo adventurers.</p>
-            </div>
-            <div class="about-stats">
-                <div class="stat-box">
-                    <h3>500+</h3>
-                    <p>Happy Clients</p>
-                </div>
-                <div class="stat-box">
-                    <h3>15+</h3>
-                    <p>Destinations</p>
-                </div>
-            </div>
-        </div>
-    </section>
     <!-- Accommodation Section -->
     <section id="accommodation" class="accommodation-section">
         <div class="container">
@@ -154,46 +134,89 @@
             </div>
         </div>
     </section>
-
+<!-- About Us Section -->
+    <section id="about" class="about-section">
+        <div class="container about-container">
+            <div class="about-content">
+                <h2>Why Travel With Us?</h2>
+                <p>At Tiyende Travel & Tours, we believe that traveling is about creating unforgettable stories. "Tiyende" means *Let's Go*—and that is exactly our invitation to you.</p>
+                <p>Based in Zambia, we specialize in crafting tailored safari experiences, local excursions, and seamless travel logistics for both corporate groups and solo adventurers.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-box">
+                    <h3>500+</h3>
+                    <p>Happy Clients</p>
+                </div>
+                <div class="stat-box">
+                    <h3>15+</h3>
+                    <p>Destinations</p>
+                </div>
+            </div>
+        </div>
+    </section>
    
     <!--booking form-->
     <dialog id="booking-overlay" class="booking-form">
         <h2>Book Your Trip</h2>
         <form>
-            <label for="name">Full Name:</label>
-            <input type="text" id="name" name="name" required>
+            <div class="form-fields">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
 
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
 
-            <label for="phone">Phone:</label>
-            <input type="tel" id="phone" name="phone" required>
+                <label for="phone">Phone:</label>
+                <input type="tel" id="phone" name="phone" required>
 
-            <label for="destination">Destination:</label>
-            <select id="destination" name="destination" required>
-                <option value="">Select a destination</option>
-                <option value="cape-town">Cape Town</option>
-                <option value="joburg">Johannesburg</option>
-                <option value="durban">Durban</option>
-            </select>
+                <label for="destination">Destination:</label>
+                <select id="destination" name="destination" required>
+                    <option value="">Select a destination</option>
+                    <option value="cape-town">Cape Town</option>
+                    <option value="joburg">Johannesburg</option>
+                    <option value="durban">Durban</option>
+                </select>
 
-            <label for="check-in">Check-in Date:</label>
-            <input type="date" id="check-in" name="check-in" required>
+                <label for="check-in">Check-in Date:</label>
+                <input type="date" id="check-in" name="check-in" required>
 
-            <label for="check-out">Check-out Date:</label>
-            <input type="date" id="check-out" name="check-out" required>
-
-            <button type="submit" class="btn btn-primary">Submit</button>
-            <button type="button" class="btn btn-secondary" id="booking-cancel">Cancel</button>
+                <label for="check-out">Check-out Date:</label>
+                <input type="date" id="check-out" name="check-out" required>
+            </div>
+            <div class="form-actions">
+               <button type="button" class="btn btn-secondary" id="booking-cancel">Cancel</button>
+               <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
         </form>
     </dialog>
+
+        <!--contact popup -->
+        <dialog id="contact-overlay" class="contact-form">
+            <h2>Contact Us</h2>
+            <form>
+                <div class="form-fields">
+                    <label for="contact-name">Full Name:</label>
+                    <input type="text" id="contact-name" name="name" required>
+
+                    <label for="contact-email">Email:</label>
+                    <input type="email" id="contact-email" name="email" required>
+
+                    <label for="contact-message">Message:</label>
+                    <textarea id="contact-message" name="message" required></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="contact-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">SEND</button>
+                </div>
+            </form>
+        </dialog>
 
         <!-- Fixed Social Buttons (Facebook, WhatsApp, Email) -->
         <div class="social-fixed" aria-label="Quick links and contact">
             <a href="../Auth/create-account.html" class="social-btn create-account" aria-label="Create Account"><i class="fa-solid fa-user-plus"></i></a>
             <a href="https://facebook.com/yourpage" class="social-btn fb" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
             <a href="https://wa.me/260761442678" class="social-btn wa" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
-            <a href="../modules/communication.html" class="social-btn email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="#contact" class="contact-open"><i class="fa-solid fa-envelope"></i></a>
         </div>
 
          <!-- Footer-->
