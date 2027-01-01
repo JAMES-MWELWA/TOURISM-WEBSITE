@@ -36,3 +36,12 @@ TOURISM WEBSITE/
 │   └── user-management.html
 └── README.md
 ```
+
+## Public card ratings
+
+The package and accommodation cards load average ratings and review counts from MySQL. Visitors can submit a name and a 1–5 rating without signing in.
+
+1. Import `database/schema.sql` into MySQL to create the `card_reviews` table.
+2. Set `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` in the environment used by PHP (`DB_NAME` should be `Tourism_website` if you use the provided schema).
+3. From the project root, start PHP's development server with `php -S localhost:8000`.
+4. Open `http://localhost:8000/Display-main%20web/index-main.html`. The page must be served through PHP/HTTP, not opened directly as a local file.

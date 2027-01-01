@@ -58,6 +58,18 @@ CREATE TABLE IF NOT EXISTS `reviews` (
   FOREIGN KEY (`package_id`) REFERENCES `tour_packages`(`package_id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- card_reviews: Stores public ratings submitted for the static package and accommodation cards.
+CREATE TABLE IF NOT EXISTS `card_reviews` (
+  `review_id` bigint NOT NULL AUTO_INCREMENT,
+  `item_type` enum('package','accommodation') COLLATE utf8mb4_unicode_ci NOT NULL,
+  `item_key` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `reviewer_name` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `rating` tinyint unsigned NOT NULL,
+  `reviewed_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`review_id`),
+  KEY `item_reviews` (`item_type`,`item_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- accommodations: stores information about accommodations related to tour packages.
 CREATE TABLE IF NOT EXISTS `accommodations` (
   `accommodation_id` bigint NOT NULL AUTO_INCREMENT,
