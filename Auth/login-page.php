@@ -75,7 +75,7 @@ $token = csrf_token();
           <a class="forgot-password-link" href="forgot-password.html">Forgot password?</a>
           
           <button type="submit">Login &rarr;</button>
-          <p class="account-link">Don't have an account? <a href="create-account.html">Create one</a></p>
+          <p class="account-link">Don't have an account? <a href="create-account.php">Create one</a></p>
           <a class="btn btn-secondary1" href="../Display-main%20web/index-main.php">&larr; Back To Main page</a> 
         </form>
       </div>
