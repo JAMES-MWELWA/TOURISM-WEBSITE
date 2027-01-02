@@ -83,22 +83,16 @@
     height: 100%;
     padding: 1rem;
 }
-.admin-sidebar h3 {
+.admin-sidebar h2 {
     margin-bottom: 1rem;
     font-size: 1.5rem;
 }
-.admin-sidebar ul {
-    list-style: none;
-}
-.admin-sidebar ul li {
-    margin-bottom: 1rem;
-}
-.admin-sidebar ul li a {
+.admin-sidebar a {
     color: var(--primary-color);
     text-decoration: none;
     font-size: 1.1rem;
     transition: color 0.3s ease;
 }
-.admin-sidebar ul li a:hover {
+.admin-sidebar a:hover {
     color: var(--accent-color);
 }
