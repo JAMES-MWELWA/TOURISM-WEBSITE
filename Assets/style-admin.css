@@ -93,3 +93,12 @@
 .admin-sidebar ul li {
     margin-bottom: 1rem;
 }
+.admin-sidebar ul li a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+.admin-sidebar ul li a:hover {
+    color: var(--accent-color);
+}
