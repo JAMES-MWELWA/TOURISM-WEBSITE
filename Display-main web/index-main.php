@@ -20,7 +20,7 @@
                 <a href="#accommodation">Accommodation</a>
                 <a href="#about">About</a>
                 <a href="#contact" class="contact-open">Contact</a>
-                <a href="../Auth/login-page.html"><span>Login</span></a>
+                <a href="../Auth/login-page.php"><span>Login</span></a>
             </nav>
         </div>
     </header>
@@ -301,7 +301,7 @@
                     <li><a href="#home">Home</a></li>
                     <li><a href="#packages">Tour Packages</a></li>
                     <li><a href="#about">About Us</a></li>
-                    <li><a href="../Auth/login-page.html">Login</a></li>
+                    <li><a href="../Auth/login-page.php">Login</a></li>
                 </ul>
             </div>
         </div>

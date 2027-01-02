@@ -1,3 +1,12 @@
+<?php
+declare(strict_types=1);
+
+require_once __DIR__ . '/../includes/functions.php';
+
+if (current_role() !== 'admin') {
+    redirect_to('../Auth/login-page.php');
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
