@@ -18,6 +18,13 @@
     --transition: all 0.3s ease;
 }
 
+body {
+    font-family: "Times New Roman", Times, serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: var(--white);
+}
+
 .dashboard-header {
     height: var(--dashboard-header-height);
     display: flex;
@@ -84,6 +91,7 @@
     flex-direction: column;
     background-color: var(--white);
     color: var(--primary-color);
+    font-family: "Times New Roman", Times, serif;
     position: fixed;
     top: var(--dashboard-header-height);
     left: 0;
@@ -118,7 +126,7 @@
     border-radius: 0.5rem;
     color: var(--primary-color);
     text-decoration: none;
-    font: "times new roman";
+    font: inherit;
     font-size: 1.3rem;
     text-align: left;
     transition: background-color 0.2s ease, color 0.2s ease;
