@@ -72,7 +72,7 @@ $token = csrf_token();
           <label for="password">Password:</label>
           <input type="password" id="password" name="password" autocomplete="current-password" required>
 
-          <a class="forgot-password-link" href="forgot-password.html">Forgot password?</a>
+          <a class="forgot-password-link" href="forgot-password.php">Forgot password?</a>
           
           <button type="submit">Login &rarr;</button>
           <p class="account-link">Don't have an account? <a href="create-account.php">Create one</a></p>
