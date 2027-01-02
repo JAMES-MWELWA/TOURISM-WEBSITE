@@ -279,7 +279,7 @@
 
         <!-- Fixed Social Buttons (Facebook, WhatsApp, Email) -->
         <div class="social-fixed" aria-label="Quick links and contact">
-            <a href="../Auth/create-account.html" class="social-btn create-account" aria-label="Create Account"><i class="fa-solid fa-user-plus"></i></a>
+            <a href="../Auth/create-account.php" class="social-btn create-account" aria-label="Create Account"><i class="fa-solid fa-user-plus"></i></a>
             <a href="https://facebook.com/yourpage" class="social-btn fb" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
             <a href="https://wa.me/260761442678" class="social-btn wa" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
             <a href="#contact" class="contact-open"><i class="fa-solid fa-envelope"></i></a>
