@@ -17,6 +17,7 @@ if (current_role() !== 'admin') {
 </head>
 <body>
     <?php require __DIR__ . '/../includes/header.php'; ?>
+    <?php require __DIR__ . '/../includes/sidebar.php'; ?>
     <section class="dashboard-section">
        <h2>Welcome to the System Admin Dashboard</h2>
        <p>Here you can manage users, view reports, and perform administrative tasks.</p>
