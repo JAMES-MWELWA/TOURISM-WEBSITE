@@ -35,8 +35,12 @@ function redirect_for_role(string $role): string
     if ($role === 'admin') {
         return '/Display-main%20web/system%20admin.php';
     }
+    if ($role === 'user') {
+        return '/Display-main%20web/user%20dashboard.php';
+    }
 
     return '/Display-main%20web/index-main.php';
+
 }
 
 function csrf_token(): string
