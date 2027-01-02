@@ -216,3 +216,8 @@ body {
         flex-wrap: wrap;
     }
 }
+.divider {
+    height: 1.5px;
+    background-color: #e2e8f0;
+    margin: 1rem 0;
+}
