@@ -46,6 +46,23 @@ The package and accommodation cards load average ratings and review counts from 
 3. From the project root, start PHP's development server with `php -S localhost:8000`.
 4. Open `http://localhost:8000/Display-main%20web/index-main.html`. The page must be served through PHP/HTTP, not opened directly as a local file.
 
+## how to test database connection 
+step1: create databse connection folder/file name `config/database.php`
+step2: add the code in folder/file `config/database.php`
+STEP3: create file called `test-db.php`  and add this code
+ <?php
+require_once __DIR__ . '/Config/databsae.php';
+
+try {
+    $pdo = db();
+    $pdo->query('SELECT 1');
+    echo 'Database connection successful.';
+} catch (Throwable $error) {
+    echo 'Connection failed: ' . htmlspecialchars($error->getMessage());
+}
+step4: run `php -S localhost:8000`
+step5: open browser and run `http://localhost:8000/test-db.php`
+
 ## how to add testeing account
 create a file called "create-user.php" this to test login
 <?php
