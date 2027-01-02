@@ -362,7 +362,7 @@ body {
     left: 50%;
     transform: translate(-50%, -50%);
     width: min(90%, 400px);
-    height: min(515px, 80vh);
+    height: min(auto, 90vh);
     background-color: var(--white);
     padding: 2rem;
     border-radius: 8px;
