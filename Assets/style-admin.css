@@ -16,6 +16,28 @@
     --transition: all 0.3s ease;
 }
 
+.dashboard-header {
+    min-height: 4.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 2rem;
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.dashboard-brand {
+    color: inherit;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.dashboard-header-user {
+    color: var(--text-light);
+}
+
 .dashboard-section, .system-management-section, .user-management-section, .reports-section {
     padding: 2rem 0;
     background-color: var(--white);
