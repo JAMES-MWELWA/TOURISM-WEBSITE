@@ -7,10 +7,10 @@ require_once __DIR__ . '/functions.php';
  <aside class="admin-sidebar">
     <h2>Admin Workspace</h2>
     <nav>
-        <a href="./Display-main web/system admin.php">Dashboard</a>
-        <a href="./modules/user-management.php">User Management</a>
-        <a href="./modules/system-management.php">System Management</a>
-        <a href="./modules/Reports.php">Reports</a>
+        <a href="../Display-main web/system admin.php">Dashboard</a>
+        <a href="../modules/user-management.php">User Management</a>
+        <a href="../modules/system-management.php">System Management</a>
+        <a href="../modules/Reports.php">Reports</a>
         <!-- Logout uses POST and a CSRF token so another site cannot trigger it. -->
         <form action="../Auth/log-out.php" method="post">
             <input
