@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 redirect_to(redirect_for_role(current_role() ?? 'user'));
             }
 
-            $error = 'Email or password is incorrect, or the account is inactive.';
+            $error = 'Invalid email or password.';
         } catch (PDOException | RuntimeException $exception) {
             error_log('Login error: ' . $exception->getMessage());
             $error = 'Login is temporarily unavailable. Please try again.';
