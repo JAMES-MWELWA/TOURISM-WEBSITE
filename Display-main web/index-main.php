@@ -237,8 +237,8 @@
         <form id="review-form">
             <input type="hidden" id="review-type" name="itemType">
             <input type="hidden" id="review-key" name="itemKey">
-            <label for="reviewer-name">Your name:</label>
-            <input type="text" id="reviewer-name" name="reviewerName" maxlength="100" required>
+            <label for="reviewer-name">Your Email:</label>
+            <input type="email" id="reviewer-name" name="reviewerName" maxlength="100" required>
             <label for="review-rating">Your rating:</label>
             <select id="review-rating" name="rating" required>
                 <option value="">Choose a rating</option>
