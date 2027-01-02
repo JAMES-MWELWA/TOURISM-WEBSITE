@@ -24,6 +24,27 @@ function current_role(): ?string
     return is_string($role) ? $role : null;
 }
 
+function destroy_app_session(): void
+{
+    start_app_session();
+    $_SESSION = [];
+
+    // Remove the browser cookie as well as the server-side session data.
+    if (ini_get('session.use_cookies')) {
+        $cookieParameters = session_get_cookie_params();
+        setcookie(session_name(), '', [
+            'expires' => time() - 42000,
+            'path' => $cookieParameters['path'],
+            'domain' => $cookieParameters['domain'],
+            'secure' => $cookieParameters['secure'],
+            'httponly' => $cookieParameters['httponly'],
+            'samesite' => $cookieParameters['samesite'] ?? 'Lax',
+        ]);
+    }
+
+    session_destroy();
+}
+
 function redirect_to(string $location): void
 {
     header('Location: ' . $location, true, 302);
@@ -59,6 +80,7 @@ function is_valid_csrf_token(string $token): bool
     start_app_session();
     $sessionToken = $_SESSION['csrf_token'] ?? null;
 
+    // Use a constant-time comparison for the submitted token.
     return is_string($sessionToken) && $sessionToken !== '' &&
         hash_equals($sessionToken, $token);
 }
@@ -81,10 +103,22 @@ function login_user(string $email, string $password): bool
     }
 
     start_app_session();
+    // Rotate the session ID after authentication to prevent session fixation.
     session_regenerate_id(true);
     $_SESSION['user_id'] = (int) $user['user_id'];
     $_SESSION['user_role'] = (string) $user['user_role'];
     $_SESSION['user_name'] = trim($user['first_name'] . ' ' . $user['last_name']);
 
     return true;
+}
+
+function auth_audit(PDO $database, string $action, int $userId): void
+{
+    $statement = $database->prepare(
+        'INSERT INTO audit_logs (user_id, action) VALUES (:user_id, :action)'
+    );
+    $statement->execute([
+        'user_id' => $userId,
+        'action' => $action,
+    ]);
 }
