@@ -47,7 +47,7 @@ The package and accommodation cards load average ratings and review counts from 
 4. Open `http://localhost:8000/Display-main%20web/index-main.html`. The page must be served through PHP/HTTP, not opened directly as a local file.
 
 ## how to add testeing account
-
+create a file called "create-user.php" this to test login
 <?php
 
 require_once __DIR__ . "/config/database.php";
