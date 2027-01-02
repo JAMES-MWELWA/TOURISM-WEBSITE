@@ -10,10 +10,10 @@ TOURISM WEBSITE/
 │   ├── style-login-page.css                 # controls the css for login, create account page.     
 │   └── style-main.                          # controls ths css for the index-main and the buttons
 ├── Auth/
-│   ├── login-page.html                      # contains the html for the login page.
-│   └── log-out.html
-|   └── create-account.html
-|   └── forgot-password.html
+│   ├── login-page.php                     # contains the html for the login page.
+│   └── log-out.php
+|   └── create-account.php
+|   └── forgot-password.php
 ├── database/
 │   └── schema.sql
 ├── Display-main web/
@@ -32,8 +32,8 @@ TOURISM WEBSITE/
 │   └── sidebar.php
 ├── modules/
 │   ├── Reports.html
-│   ├── system management.html
-│   └── user-management.html
+│   ├── system management.php
+│   └── user-management.php
 └── README.md
 ```
 
