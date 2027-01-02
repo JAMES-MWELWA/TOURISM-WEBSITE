@@ -67,24 +67,45 @@ try {
 step4: run `php -S localhost:8000`
 step5: open browser and run `http://localhost:8000/test-db.php`
 
-## how to add testeing account
-create a file called "create-user.php" this to test login
-<?php
+## Create a test admin account
 
-require_once __DIR__ . "/config/database.php";
+Use this to create a local admin account for testing login and logout. Make sure the `Tourism_website` database and its `users` table have already been created.
 
-$sql = "SELECT user_id, first_name, last_name, email,
-               contact, account_status, `user-role`, created_at
-        FROM users";
+1. In PowerShell, from the project folder, generate a hash for a test password. Replace the example password with one you choose before running the command:
 
-$stmt = $pdo->query($sql);
+   ```powershell
+   php -r "echo password_hash('YOUR_TEST_PASSWORD', PASSWORD_DEFAULT), PHP_EOL;"
+   ```
 
-$users = $stmt->fetchAll();
+   Copy the hash printed in the terminal. Store the password somewhere safe so you can use it to log in; the database stores only the hash.
 
-foreach ($users as $user) {
+2. In MySQL Workbench, select the `Tourism_website` database and run the following query. Replace `PASTE_HASH_HERE` with the generated hash. Use an email address not already in the `users` table.
 
-    echo $user['first_name'] . " ";
-    echo $user['last_name'] . " - ";
-    echo $user['email'] . "<br>";
+   ```sql
+   INSERT INTO users
+       (first_name, last_name, email, password_hash, account_status, `user-role`)
+   VALUES
+       ('Test', 'Admin', 'admin.test@example.com', 'PASTE_HASH_HERE', 'active', 'admin');
+   ```
 
-}
+3. Confirm the account was created:
+
+   ```sql
+   SELECT user_id, email, account_status, `user-role`
+   FROM users
+   WHERE email = 'admin.test@example.com';
+   ```
+
+4. Start the PHP development server from the project folder:
+
+   ```powershell
+   php -S localhost:8000
+   ```
+
+5. Open `http://localhost:8000/Auth/login-page.php` and sign in with the email and test password you chose. The `admin` role should send you to the admin dashboard. Use the dashboard’s **Logout** button to test signing out.
+
+If the insert reports a duplicate email, choose a different email address. This account is for local testing only; remove it when you no longer need it:
+
+```sql
+DELETE FROM users WHERE email = 'admin.test@example.com';
+```
