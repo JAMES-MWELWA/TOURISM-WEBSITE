@@ -46,6 +46,10 @@ The package and accommodation cards load average ratings and review counts from 
 3. From the project root, start PHP's development server with `php -S localhost:8000`.
 4. Open `http://localhost:8000/Display-main%20web/index-main.html`. The page must be served through PHP/HTTP, not opened directly as a local file.
 
+## User sign-in
+
+The login page is `Auth/login-page.php` and uses the PDO connection in `Config/databsae.php`. To sign in, a user must already have a row in `users`, an `active` account status, and a `password_hash` created with PHP's `password_hash()` function. The `user` role returns to the public site; the `admin` role opens the admin dashboard. The current create-account page is still static and does not create database users.
+
 ## how to test database connection 
 step1: create databse connection folder/file name `config/database.php`
 step2: add the code in folder/file `config/database.php`
