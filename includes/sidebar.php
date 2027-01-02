@@ -6,6 +6,7 @@ require_once __DIR__ . '/functions.php';
 <!-- Include this navigation only after the page verifies the admin role. -->
  <aside class="admin-sidebar">
     <h2>Admin Workspace</h2>
+    <div class="divider"></div>
     <nav>
         <a href="../Display-main web/system admin.php">Dashboard</a>
         <a href="../modules/user-management.php">User Management</a>
@@ -18,7 +19,8 @@ require_once __DIR__ . '/functions.php';
                 name="csrf_token"
                 value="<?= htmlspecialchars(csrf_token(), ENT_QUOTES, 'UTF-8') ?>"
             >
-            <button class="logout-button" type="submit">Logout</button>
+            <div class="divider"></div>
+            <button class="logout-button" type="submit">Logout &rarr;</button>
         </form>
     </nav>
  </aside>
