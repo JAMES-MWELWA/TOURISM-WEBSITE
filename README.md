@@ -45,3 +45,25 @@ The package and accommodation cards load average ratings and review counts from 
 2. Set `DB_HOST`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` in the environment used by PHP (`DB_NAME` should be `Tourism_website` if you use the provided schema).
 3. From the project root, start PHP's development server with `php -S localhost:8000`.
 4. Open `http://localhost:8000/Display-main%20web/index-main.html`. The page must be served through PHP/HTTP, not opened directly as a local file.
+
+## how to add testeing account
+
+<?php
+
+require_once __DIR__ . "/config/database.php";
+
+$sql = "SELECT user_id, first_name, last_name, email,
+               contact, account_status, `user-role`, created_at
+        FROM users";
+
+$stmt = $pdo->query($sql);
+
+$users = $stmt->fetchAll();
+
+foreach ($users as $user) {
+
+    echo $user['first_name'] . " ";
+    echo $user['last_name'] . " - ";
+    echo $user['email'] . "<br>";
+
+}
