@@ -32,6 +32,8 @@ CREATE TABLE IF NOT EXISTS `tour_packages` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- bookings: Stores booking information, linking users to tour packages, along with booking status and timestamps.
+/** booking status when someone books a package or accommodation the status will be pending, when they pay and come 
+it will be active and when they log-out it will be inactive and when they cancel it will be cancelled **/ 
 CREATE TABLE IF NOT EXISTS `bookings` (
   `booking_id` bigint NOT NULL AUTO_INCREMENT,
   `user_id` bigint NOT NULL,
